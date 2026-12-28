@@ -32,6 +32,9 @@ radial-gradient(680px 480px at 4% 24%,rgba(11,138,75,.17),transparent 65%),
 linear-gradient(180deg,var(--bg),var(--bg2) 52%,var(--bg));
 color:var(--text);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}img{max-width:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+img{pointer-events:none}
 .wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
 header{position:sticky;top:0;z-index:20;background:var(--header);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -233,6 +236,16 @@ section{padding:54px 0}.grid,.split{grid-template-columns:1fr}.panel{padding:26p
 <footer><div class="wrap foot"><span dir="ltr">Gate VPN</span><span>نسخه ۱٫۲٫۰ • اندروید</span></div></footer>
 <script>
 (function(){
+document.querySelectorAll('img').forEach(function(img){img.draggable=false});
+function isDownload(el){return !!(el&&el.closest&&el.closest('a[href*="github.com/novinmax/GateVPN/releases"]'))}
+['copy','cut','selectstart','dragstart'].forEach(function(name){
+ document.addEventListener(name,function(e){if(!isDownload(e.target))e.preventDefault()});
+});
+document.addEventListener('contextmenu',function(e){if(!isDownload(e.target))e.preventDefault()});
+document.addEventListener('keydown',function(e){
+ var k=(e.key||'').toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&['a','c','x','s','u','p'].indexOf(k)>-1)e.preventDefault();
+});
 var root=document.documentElement,btn=document.getElementById('themeBtn');
 function current(){return root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
 function paint(){btn.setAttribute('aria-label',current()==='dark'?'روشن کردن تم سایت':'تاریک کردن تم سایت')}
