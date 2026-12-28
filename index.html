@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gate VPN</title>
+<meta name="description" content="Gate VPN؛ فیلترشکن اندروید با اتصال خودکار و سریع، سرعت زنده، کانفیگ شخصی و پینگ دقیق. ساده، فارسی و بدون ساخت حساب.">
+<meta name="theme-color" content="#f4f8f5">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/vazirmatn_bold.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+try{var t=localStorage.getItem('gatevpn-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+</script>
+<style>
+@font-face{font-family:Vazirmatn;src:url(assets/vazirmatn_regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(assets/vazirmatn_bold.ttf) format('truetype');font-weight:800;font-display:swap}
+:root{
+--bg:#f3f8f5;--bg2:#eaf4ee;--surface:#fff;--surface2:#f7fbf8;--text:#102019;--muted:#5d6f66;--line:#dce9e0;
+--green:#0b8a4b;--green2:#087f5b;--blue:#2563eb;--violet:#7c3aed;--soft:#e4f3e9;--shadow:0 24px 60px rgba(16,55,36,.13);
+--header:rgba(243,248,245,.88);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+--bg:#07110d;--bg2:#0a1a13;--surface:#0e2018;--surface2:#12271d;--text:#f2f8f4;--muted:#a9bdb2;--line:#1e3a2c;
+--soft:#123524;--shadow:0 24px 60px rgba(0,0,0,.38);--header:rgba(7,17,13,.88);color-scheme:dark}}
+:root[data-theme=dark]{
+--bg:#07110d;--bg2:#0a1a13;--surface:#0e2018;--surface2:#12271d;--text:#f2f8f4;--muted:#a9bdb2;--line:#1e3a2c;
+--soft:#123524;--shadow:0 24px 60px rgba(0,0,0,.38);--header:rgba(7,17,13,.88);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px;overflow-x:clip}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:
+radial-gradient(720px 460px at 88% -80px,rgba(37,99,235,.16),transparent 65%),
+radial-gradient(680px 480px at 4% 24%,rgba(11,138,75,.17),transparent 65%),
+linear-gradient(180deg,var(--bg),var(--bg2) 52%,var(--bg));
+color:var(--text);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}img{max-width:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+img{pointer-events:none}
+.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:var(--header);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:800;direction:ltr;white-space:nowrap}
+.brand img{width:48px;height:48px;border-radius:14px;display:block}
+.links{display:flex;gap:26px;color:var(--muted);font-size:15px}.links a:hover{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.theme-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 8px 20px rgba(16,55,36,.10);transition:transform .25s,background .25s}.theme-btn:hover{transform:rotate(18deg) scale(1.06)}.theme-btn svg{width:23px;height:23px}.theme-btn .sun{display:none}:root[data-theme=dark] .theme-btn .sun{display:block}:root[data-theme=dark] .theme-btn .moon{display:none}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .theme-btn .sun{display:block}:root:not([data-theme=light]) .theme-btn .moon{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:13px 26px;border-radius:17px;font-weight:800;font-size:16px;border:1px solid transparent}
+.primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;box-shadow:0 16px 34px rgba(11,138,75,.28)}
+.ghost{background:var(--surface);border-color:var(--line);color:var(--text)}
+.nav .btn{min-height:46px;padding:10px 20px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;padding:64px 0 76px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;color:var(--muted);font-size:14px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.15)}
+h1{font-size:clamp(46px,7vw,80px);line-height:1.14;margin:22px 0 14px;letter-spacing:-1px}
+.grad{background:linear-gradient(90deg,var(--green),var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;line-height:2;color:var(--muted);max-width:650px;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;color:var(--muted);font-size:14px}
+.meta span{padding:8px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.hero-shot{display:flex;justify-content:center;position:relative;min-height:620px}
+.hero-shot:before{content:"";position:absolute;width:min(470px,92vw);aspect-ratio:1;border:1.5px dashed color-mix(in srgb,var(--green) 38%,transparent);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.phone{position:relative;width:min(330px,84vw);aspect-ratio:921/1952;border-radius:42px;overflow:hidden;background:#f4f8f5;box-shadow:var(--shadow),inset 0 0 0 1px rgba(0,0,0,.08);border:9px solid #101827}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.float-card{position:absolute;z-index:2;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 17px;box-shadow:var(--shadow);font-weight:800}
+.float-card small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+.fc1{top:92px;inset-inline-start:2%}.fc2{bottom:96px;inset-inline-end:0}
+section{padding:72px 0}
+.eyebrow{color:var(--green);font-weight:800}.title{font-size:clamp(32px,5vw,50px);line-height:1.3;margin:10px 0 12px}
+.sub{color:var(--muted);line-height:2;font-size:18px;max-width:780px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:0 10px 30px rgba(16,55,36,.05)}
+.icon{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#12b76a,#087f5b);box-shadow:0 14px 28px rgba(11,138,75,.32),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 18px rgba(0,0,0,.14);position:relative;overflow:hidden}
+.icon:before{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);top:-20px;inset-inline-end:-14px}
+.icon svg{width:32px;height:32px;position:relative;filter:drop-shadow(0 3px 5px rgba(0,0,0,.22))}
+.card:nth-child(2) .icon{background:linear-gradient(140deg,#3b82f6,#1d4ed8);box-shadow:0 14px 28px rgba(37,99,235,.32),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 18px rgba(0,0,0,.14)}
+.card:nth-child(3) .icon{background:linear-gradient(140deg,#06b6d4,#0369a1);box-shadow:0 14px 28px rgba(6,182,212,.30),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 18px rgba(0,0,0,.14)}
+.card:nth-child(4) .icon{background:linear-gradient(140deg,#f59e0b,#ea580c);box-shadow:0 14px 28px rgba(245,158,11,.32),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 18px rgba(0,0,0,.14)}
+.card:nth-child(5) .icon{background:linear-gradient(140deg,#ec4899,#7c3aed);box-shadow:0 14px 28px rgba(236,72,153,.30),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 18px rgba(0,0,0,.14)}
+.card:nth-child(6) .icon{background:linear-gradient(140deg,#8b5cf6,#4f46e5);box-shadow:0 14px 28px rgba(124,58,237,.32),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 18px rgba(0,0,0,.14)}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(16,55,36,.12)}
+.btn svg{width:21px;height:21px;flex:0 0 auto}
+.meta span{display:inline-flex;align-items:center;gap:7px}.meta svg{width:17px;height:17px;color:var(--green)}
+.float-card{display:flex;align-items:center;gap:12px}.float-card .fic{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#12b76a,#087f5b);box-shadow:0 10px 22px rgba(11,138,75,.30),inset 0 1px 0 rgba(255,255,255,.45);flex:0 0 auto}.float-card.fc2 .fic{background:linear-gradient(140deg,#f59e0b,#ea580c);box-shadow:0 10px 22px rgba(245,158,11,.30),inset 0 1px 0 rgba(255,255,255,.45)}.float-card .fic svg{width:24px;height:24px}
+.panel li{display:flex;align-items:flex-start;gap:11px}.panel li .chk{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#12b76a,#087f5b);box-shadow:0 7px 16px rgba(11,138,75,.28),inset 0 1px 0 rgba(255,255,255,.4);flex:0 0 auto;margin-top:1px}.panel li .chk svg{width:15px;height:15px}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px}summary::-webkit-details-marker{display:none}summary .chev{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;color:var(--green);background:var(--soft);border:1px solid var(--line);flex:0 0 auto;transition:transform .25s}summary .chev svg{width:18px;height:18px}details[open] summary .chev{transform:rotate(180deg)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px}.eyebrow svg{width:19px;height:19px}
+.shot figcaption{display:flex;align-items:center;justify-content:center;gap:8px}.shot figcaption svg{width:19px;height:19px;color:var(--green)}
+.card h3{font-size:21px;margin:20px 0 8px}.card p{color:var(--muted);line-height:1.95;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:34px}
+.panel ul{padding:0;margin:20px 0 0;list-style:none}.panel li{padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.panel li:last-child{border-bottom:0}
+.types{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;direction:ltr;justify-content:flex-end}
+.types span{padding:10px 15px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-weight:800}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+.shot{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:12px}
+.shot .frame{aspect-ratio:921/1952;border-radius:22px;overflow:hidden;background:#f4f8f5}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot figcaption{text-align:center;font-weight:800;padding:15px 6px 5px}
+.update{display:flex;gap:20px;align-items:flex-start;background:linear-gradient(135deg,var(--soft),var(--surface));border:1px solid var(--line);border-radius:32px;padding:32px;margin-top:34px}
+.ver{flex:0 0 auto;background:var(--green);color:#fff;border-radius:20px;padding:16px 20px;font-weight:800;direction:ltr;text-align:center}
+.update h3{margin:2px 0 8px;font-size:24px}.update p{color:var(--muted);line-height:2;margin:0}
+.faq{display:grid;gap:14px;margin-top:34px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 24px}
+summary{cursor:pointer;font-weight:800;font-size:18px}details p{color:var(--muted);line-height:2;margin:12px 0 0}
+.cta{text-align:center;padding:54px 24px;border-radius:36px;color:#fff;background:linear-gradient(135deg,#087f5b,#2563eb 58%,#7c3aed);box-shadow:var(--shadow)}
+.cta img{width:86px;height:86px;border-radius:24px}.cta h2{font-size:clamp(32px,5vw,52px);margin:18px 0 10px}
+.cta p{color:#e7f2ff;line-height:2}.cta .btn{background:#fff;color:#14532d;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:980px){.links{display:none}.grid{grid-template-columns:1fr 1fr}.shots{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+.wrap{width:calc(100% - 32px)}html{scroll-padding-top:82px}.nav{min-height:68px}.brand{font-size:20px}.brand img{width:43px;height:43px}
+.nav .btn{display:none}.hero{grid-template-columns:1fr;gap:38px;padding:42px 0 58px;text-align:center}
+.lead{margin-inline:auto;font-size:18px}.actions{flex-direction:column}.actions .btn{width:100%}.meta{justify-content:center}
+.hero-shot{min-height:0}.phone{width:min(310px,82vw)}.float-card{display:none}
+section{padding:54px 0}.grid,.split{grid-template-columns:1fr}.panel{padding:26px}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding:4px 16px 16px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}.shot{flex:0 0 min(76vw,300px);scroll-snap-align:center}
+.update{flex-direction:column;padding:26px}.update .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.2 2 4.6 13.4h5L8.4 22l8.9-11.7h-5.2L13.2 2z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l7 2.6v5.2c0 4.7-3 8.1-7 10.2-4-2.1-7-5.5-7-10.2V5.6L12 3z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m8.8 11.8 2.2 2.2 4.2-4.4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4.5h-4.5"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 15a8 8 0 1 1 16 0"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m12 15 4.2-4.6"/><circle cx="12" cy="15" r="1.7" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 19h18"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.6-1.4-.6-2.3c0-1 .8-1.7 2-1.7H18a3.5 3.5 0 0 0 3.5-3.5C21.3 6.9 17.1 3 12 3z"/><circle cx="7.5" cy="10" r="1.4" fill="currentColor"/><circle cx="11" cy="7" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8" cy="14.5" r="1.4" fill="currentColor"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2.2" fill="currentColor"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.2" fill="currentColor" opacity=".65"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.2" fill="currentColor" opacity=".65"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.2" fill="currentColor"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 17v2.2A1.8 1.8 0 0 0 5.8 21h12.4a1.8 1.8 0 0 0 1.8-1.8V17"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 14.5A8.7 8.7 0 0 1 9.5 3.5a.8.8 0 0 0-1-1 10.5 10.5 0 1 0 13 13 .8.8 0 0 0-1-1z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 18.8h3"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 21 7.8v8.4L12 21l-9-4.8V7.8L12 3zM3.3 7.9 12 12l8.7-4.1M12 12v8.8"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></symbol>
+<symbol id="i-userx" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3.5 20c.8-3.2 3.4-5 6.5-5 1.2 0 2.3.3 3.3.8M16.5 15.5l5 5m0-5-5 5"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5 14 9l6.5 3L14 15l-2 6.5L10 15 3.5 12 10 9l2-6.5z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="m11.3 11.7 8-8M17 6l2.5 2.5M14.5 8.5 17 11"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m5 18 5-5 3.5 3.5L17 13l2 2.5"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M14.5 3.5c2.8.3 5.2 2.7 5.5 5.5-1 4.7-4.6 8.3-9.3 9.3l-1.7-1.7c1-4.7 4.6-8.3 5.5-13.1z"/><circle cx="15" cy="9" r="1.8" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 15c-2 .3-3.7 2-4 4 2-.3 3.7-2 4-4zM6.5 12.5C5 11.8 4 10.3 3.8 8.5c1.8.2 3.3 1.2 4 2.7M11.5 17.5c.7 1.5 2.2 2.5 4 2.7-.2-1.8-1.2-3.3-2.7-4"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M9.5 9.3A2.7 2.7 0 1 1 12 12.5V14"/><circle cx="12" cy="17.2" r="1.3" fill="currentColor"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M7.5 7h9a5 5 0 0 1 5 5c0 2.8-2.2 5-5 5-1.3 0-2.5-.5-3.4-1.4H10.9C10 16.5 8.8 17 7.5 17a5 5 0 0 1-5-5c0-2.8 2.2-5 5-5z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 10v4M6 12h4"/><circle cx="16" cy="10.8" r="1.2" fill="currentColor"/><circle cx="18.2" cy="13" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2.2" fill="currentColor"/><circle cx="10" cy="12" r="2.2" fill="currentColor"/><circle cx="18" cy="17" r="2.2" fill="currentColor"/></symbol>
+</defs></svg>
+<header><div class="wrap nav">
+<a class="brand" href="#"><img src="assets/icon.png" width="48" height="48" alt="Gate VPN">Gate VPN</a>
+<nav class="links"><a href="#features">امکانات</a><a href="#config">کانفیگ شخصی</a><a href="#screenshots">عکس‌های برنامه</a><a href="#updates">بروزرسانی‌ها</a></nav>
+<div class="nav-actions">
+<button class="theme-btn" id="themeBtn" type="button" aria-label="تغییر تم روشن و تاریک"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+<a class="btn primary" href="#download">دانلود</a>
+</div>
+</div></header>
+
+<main>
+<div class="wrap hero">
+<div>
+<span class="badge"><i></i> نسخه ۱٫۲٫۰ منتشر شد</span>
+<h1>یک دکمه تا<br><span class="grad">اینترنت آزاد</span></h1>
+<p class="lead">فقط یک دکمه بزن؛ Gate VPN بهترین مسیر را خودش پیدا می‌کند، سریع وصل می‌شود و سرعتت را همان لحظه نشان می‌دهد. کانفیگ شخصی هم داری؟ بهترینش را با پینگ دقیق جلویت می‌گذارد.</p>
+<div class="actions" id="download">
+<a class="btn primary" href="https://github.com/novinmax/GateVPN/releases/latest"><svg class="" aria-hidden="true"><use href="#i-download"/></svg>دانلود نسخه اندروید</a>
+<a class="btn ghost" href="#screenshots"><svg class="" aria-hidden="true"><use href="#i-eye"/></svg>دیدن نمای واقعی برنامه</a>
+</div>
+<div class="meta"><span><svg class="" aria-hidden="true"><use href="#i-phone"/></svg>اندروید ۸ به بالا</span><span><svg class="" aria-hidden="true"><use href="#i-box"/></svg>حجم حدود ۲۶ مگابایت</span><span><svg class="" aria-hidden="true"><use href="#i-globe"/></svg>فارسی و English</span><span><svg class="" aria-hidden="true"><use href="#i-userx"/></svg>بدون ساخت حساب</span></div>
+</div>
+<div class="hero-shot">
+<div class="float-card fc1"><span class="fic"><svg class="" aria-hidden="true"><use href="#i-bolt"/></svg></span><span>اتصال هوشمند<small>بهترین مسیر، خودش انتخاب می‌شود</small></span></div>
+<div class="phone"><img src="assets/shot-main.jpg" width="921" height="1952" alt="صفحه اصلی Gate VPN" fetchpriority="high"></div>
+<div class="float-card fc2"><span class="fic"><svg class="" aria-hidden="true"><use href="#i-gauge"/></svg></span><span>سرعت زنده<small>ارسال و دریافت، لحظه‌به‌لحظه</small></span></div>
+</div>
+</div>
+
+<section id="features"><div class="wrap">
+<div class="eyebrow"><svg class="" aria-hidden="true"><use href="#i-spark"/></svg>چرا Gate VPN؟</div><h2 class="title">قدرت، بدون پیچیدگی</h2>
+<p class="sub">نه تنظیمات پیچیده، نه سردرگمی. یک دکمه بزن؛ Gate VPN مسیر سالم را پیدا می‌کند، وضعیت اتصال را واضح نشان می‌دهد و سرعتت را زنده جلوی چشمت می‌گذارد.</p>
+<div class="grid">
+<article class="card"><div class="icon"><svg class="" aria-hidden="true"><use href="#i-bolt"/></svg></div><h3>اتصال خودکار</h3><p>یک دکمه کافی است؛ برنامه بهترین مسیر سالم را پیدا می‌کند و در چند لحظه وصلت می‌کند.</p></article>
+<article class="card"><div class="icon"><svg class="" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>حریم خصوصی تو، محفوظ</h3><p>اتصالت رمزگذاری می‌شود و کانفیگ‌های شخصی‌ات فقط روی گوشی خودت، به‌صورت رمزگذاری‌شده می‌مانند.</p></article>
+<article class="card"><div class="icon"><svg class="" aria-hidden="true"><use href="#i-refresh"/></svg></div><h3>قطع شد؟ خودش برمی‌گردد</h3><p>اینترنتت قطع و وصل شود یا از حالت پرواز برگردی، برنامه خودش دوباره وصل می‌شود؛ تو فقط ادامه بده.</p></article>
+<article class="card"><div class="icon"><svg class="" aria-hidden="true"><use href="#i-gauge"/></svg></div><h3>سرعت، همان لحظه</h3><p>سرعت واقعی ارسال و دریافت را در برنامه و اعلان گوشی ببین؛ دقیق، زنده و بدون حدس.</p></article>
+<article class="card"><div class="icon"><svg class="" aria-hidden="true"><use href="#i-palette"/></svg></div><h3>به سلیقه خودت</h3><p>روشن، تیره یا هماهنگ با گوشی؛ هشت رنگ‌بندی شیک، با زبان فارسی و انگلیسی.</p></article>
+<article class="card"><div class="icon"><svg class="" aria-hidden="true"><use href="#i-grid"/></svg></div><h3>همیشه دم دست</h3><p>از دکمه بالای گوشی یا صفحه اصلی، بدون باز کردن برنامه وصل و قطع شو.</p></article>
+</div></div></section>
+
+<section id="config"><div class="wrap split">
+<div class="panel"><div class="eyebrow"><svg class="" aria-hidden="true"><use href="#i-key"/></svg>کانفیگ شخصی</div><h2 class="title">کانفیگ داری؟<br>بهترینش را پیدا کن</h2>
+<p class="sub">کانفیگ یا لینک اشتراک را اضافه کن؛ پینگ دقیق، حجم باقی‌مانده و بهترین گزینه را یکجا، مرتب و واضح ببین.</p>
+<div class="types"><span>VLESS</span><span>Trojan</span><span>Shadowsocks</span><span>SOCKS</span><span>Proxy</span></div></div>
+<div class="panel"><h3 style="font-size:24px;margin:0">همه‌چیز در یک نگاه</h3><ul>
+<li><span class="chk"><svg class="" aria-hidden="true"><use href="#i-check"/></svg></span><span>افزودن کانفیگ و لینک اشتراک در چند ثانیه</span></li>
+<li><span class="chk"><svg class="" aria-hidden="true"><use href="#i-check"/></svg></span><span>آزمایش تأخیر واقعی؛ بهترین پینگ همیشه اول</span></li>
+<li><span class="chk"><svg class="" aria-hidden="true"><use href="#i-check"/></svg></span><span>حجم مصرف‌شده، کل حجم و باقی‌مانده، واضح و خوانا</span></li>
+<li><span class="chk"><svg class="" aria-hidden="true"><use href="#i-check"/></svg></span><span>کپی و ویرایش آسان هر کانفیگ</span></li>
+<li><span class="chk"><svg class="" aria-hidden="true"><use href="#i-check"/></svg></span><span>پینگ منفی فقط برای کانفیگ واقعاً خراب یا تمام‌شده</span></li>
+</ul></div>
+</div></section>
+
+<section id="screenshots"><div class="wrap">
+<div class="eyebrow"><svg class="" aria-hidden="true"><use href="#i-image"/></svg>نمای واقعی برنامه</div><h2 class="title">زیبا، واضح، حرفه‌ای</h2>
+<p class="sub">بدون عکس ساختگی؛ این‌ها نمای واقعی Gate VPN روی گوشی‌اند. روی موبایل، عکس‌ها را به چپ و راست بکش و همه بخش‌ها را ببین.</p>
+<div class="shots">
+<figure class="shot"><div class="frame"><img src="assets/shot-main.jpg" width="921" height="1952" loading="lazy" alt="صفحه اصلی Gate VPN"></div><figcaption><svg class="" aria-hidden="true"><use href="#i-bolt"/></svg>اتصال و سرعت زنده</figcaption></figure>
+<figure class="shot"><div class="frame"><img src="assets/shot-config-clean.jpg" width="921" height="1952" loading="lazy" alt="بخش کانفیگ Gate VPN"></div><figcaption><svg class="" aria-hidden="true"><use href="#i-gauge"/></svg>کانفیگ، حجم و پینگ دقیق</figcaption></figure>
+<figure class="shot"><div class="frame"><img src="assets/shot-settings.jpg" width="921" height="1952" loading="lazy" alt="تنظیمات Gate VPN"></div><figcaption><svg class="" aria-hidden="true"><use href="#i-palette"/></svg>تم، رنگ‌بندی و زبان</figcaption></figure>
+<figure class="shot"><div class="frame"><img src="assets/shot-tools.jpg" width="921" height="1952" loading="lazy" alt="ابزارهای Gate VPN"></div><figcaption><svg class="" aria-hidden="true"><use href="#i-game"/></svg>حالت بازی و تست سرعت</figcaption></figure>
+</div></div></section>
+
+<section id="updates"><div class="wrap">
+<div class="eyebrow"><svg class="" aria-hidden="true"><use href="#i-rocket"/></svg>بروزرسانی‌ها</div><h2 class="title">تازه‌ترین نسخه</h2>
+<div class="update"><div class="ver">v1.2.0<br><small>Android</small></div><div>
+<h3>سریع‌تر، دقیق‌تر، مطمئن‌تر</h3>
+<p>در نسخه ۱٫۲٫۰ اتصال دوباره بعد از قطع اینترنت قوی‌تر شد، سرعت کانفیگ بالا رفت و پینگ دقیق‌تر شد؛ کانفیگ سالم هم دیگر بی‌دلیل منفی نمی‌خورد. حلقه دور دکمه هنگام اتصال، نرم و زیبا موج می‌زند.</p>
+<p style="margin-top:16px"><a class="btn primary" href="https://github.com/novinmax/GateVPN/releases/latest"><svg class="" aria-hidden="true"><use href="#i-download"/></svg>دانلود آخرین نسخه</a></p>
+</div></div></div></section>
+
+<section id="faq"><div class="wrap">
+<div class="eyebrow"><svg class="" aria-hidden="true"><use href="#i-help"/></svg>پرسش و پاسخ</div><h2 class="title">هرچه باید بدانی</h2>
+<div class="faq">
+<details><summary><span>باید حساب بسازم؟</span><span class="chev"><svg class="" aria-hidden="true"><use href="#i-chev"/></svg></span></summary><p>نه؛ نصب کن، دکمه اتصال را بزن و وصل شو.</p></details>
+<details><summary><span>کانفیگ شخصی هم پشتیبانی می‌شود؟</span><span class="chev"><svg class="" aria-hidden="true"><use href="#i-chev"/></svg></span></summary><p>بله؛ VLESS، Trojan، Shadowsocks، SOCKS و Proxy کار می‌کنند و لینک اشتراک هم می‌توانی اضافه کنی.</p></details>
+<details><summary><span>سرعت همیشه ثابت است؟</span><span class="chev"><svg class="" aria-hidden="true"><use href="#i-chev"/></svg></span></summary><p>سرعت به اینترنت، اپراتور و شلوغی مسیر بستگی دارد. Gate VPN بهترین مسیر در دسترس را برایت انتخاب می‌کند، اما هیچ فیلترشکنی سرعت ثابت را تضمین نمی‌کند.</p></details>
+<details><summary><span>نسخه‌های تازه کجا می‌آیند؟</span><span class="chev"><svg class="" aria-hidden="true"><use href="#i-chev"/></svg></span></summary><p>همین‌جا؛ همیشه آخرین نسخه را از دکمه دانلود این سایت بگیر تا از نسخه رسمی و تازه استفاده کنی.</p></details>
+</div></div></section>
+
+<section><div class="wrap"><div class="cta">
+<img src="assets/icon.png" width="86" height="86" loading="lazy" alt="Gate VPN"><h2>آماده‌ای وصل شوی؟</h2>
+<p>Gate VPN را نصب کن؛ یک دکمه تا اینترنت آزاد فاصله داری.</p>
+<a class="btn" href="https://github.com/novinmax/GateVPN/releases/latest"><svg class="" aria-hidden="true"><use href="#i-download"/></svg>دانلود نسخه اندروید</a>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><span dir="ltr">Gate VPN</span><span>نسخه ۱٫۲٫۰ • اندروید</span></div></footer>
+<script>
+(function(){
+document.querySelectorAll('img').forEach(function(img){img.draggable=false});
+function isDownload(el){return !!(el&&el.closest&&el.closest('a[href*="github.com/novinmax/GateVPN/releases"]'))}
+['copy','cut','selectstart','dragstart'].forEach(function(name){
+ document.addEventListener(name,function(e){if(!isDownload(e.target))e.preventDefault()});
+});
+document.addEventListener('contextmenu',function(e){if(!isDownload(e.target))e.preventDefault()});
+document.addEventListener('keydown',function(e){
+ var k=(e.key||'').toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&['a','c','x','s','u','p'].indexOf(k)>-1)e.preventDefault();
+});
+var root=document.documentElement,btn=document.getElementById('themeBtn');
+function current(){return root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function paint(){btn.setAttribute('aria-label',current()==='dark'?'روشن کردن تم سایت':'تاریک کردن تم سایت')}
+btn.addEventListener('click',function(){
+ var next=current()==='dark'?'light':'dark';root.dataset.theme=next;
+ try{localStorage.setItem('gatevpn-theme',next)}catch(e){}
+ document.querySelector('meta[name=theme-color]').content=next==='dark'?'#07110d':'#f4f8f5';paint();
+});
+paint();
+})();
+</script>
+</body></html>
